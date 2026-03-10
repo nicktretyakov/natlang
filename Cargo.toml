@@ -1,0 +1,40 @@
+[package]
+name = "natlang"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Candle ML Framework
+candle-core = "0.5"
+candle-transformers = "0.5"
+candle-nn = "0.5"
+
+# Tokenizers
+tokenizers = "0.19"
+
+# Асинхронность
+tokio = { version = "1", features = ["full", "rt-multi-thread", "sync", "fs"] }
+
+# Web API
+warp = "0.3"
+
+# Сериализация
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Утилиты
+anyhow = "1"
+thiserror = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Кэширование
+dashmap = "5"
+
+async-trait = "0.1"
+futures = "0.3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
